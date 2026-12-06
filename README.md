@@ -13,17 +13,17 @@ Manage your [Micro.blog bookshelves](https://micro.blog/account/bookshelves) fro
 ## Setup
 
 1. Create an app token at <https://micro.blog/account/apps>.
-2. `pnpm install && pnpm dev` — the extension loads into Raycast v2 (falls back to v1).
+2. `npm ci && npm run dev` — the extension loads into Raycast v2 (falls back to v1).
 3. Paste the token into the extension's **App Token** preference on first run.
 
 ## Development
 
 ```fish
-pnpm dev         # ray develop with hot reload
-pnpm build       # ray build → dist/
-pnpm typecheck   # tsc --noEmit
-pnpm lint        # oxlint
-pnpm fmt         # oxfmt
+npm run dev         # ray develop with hot reload
+npm run build       # ray build → dist/
+npm run typecheck   # tsc --noEmit
+npm run lint        # Raycast lint
+npm run fmt         # oxfmt
 ```
 
 Book search uses the public [Open Library search API](https://openlibrary.org/dev/docs/api/search); Micro.blog does
@@ -32,11 +32,11 @@ not expose one. The Micro.blog Books API is documented at <https://help.micro.bl
 ## Publishing to the Raycast Store
 
 ```fish
-pnpm lint        # ray lint: manifest, icon, metadata, ESLint, Prettier
-pnpm build       # must pass before publishing
-pnpm publish     # forks raycast/extensions and opens the store PR
+npm run lint        # ray lint: manifest, icon, metadata, ESLint, Prettier
+npm run build       # must pass before publishing
+npm run publish     # forks raycast/extensions and opens the store PR
 ```
 
 Screenshots go in `metadata/` as 2000×1250 PNGs (three to six of them). In Raycast, open the extension while
-`pnpm dev` is running and use **Window Capture** (`⌘⇧C` in the root search, or the "Window Capture" command) to
+`npm run dev` is running and use **Window Capture** (`⌘⇧C` in the root search, or the "Window Capture" command) to
 export store-ready screenshots.
