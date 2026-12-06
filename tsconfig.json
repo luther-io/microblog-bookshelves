@@ -3,13 +3,14 @@
   "include": ["src/**/*", "raycast-env.d.ts"],
   "compilerOptions": {
     "lib": ["ES2023"],
-    "module": "commonjs",
+    "module": "nodenext",
     "target": "ES2023",
     "strict": true,
     "isolatedModules": true,
     "esModuleInterop": true,
     "jsx": "react-jsx",
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
+    "types": ["node", "react"],
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true
