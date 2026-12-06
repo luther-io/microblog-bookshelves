@@ -4,9 +4,10 @@ interface Props {
   title: string;
   error: Error;
   onRetry: () => void;
+  actions?: React.ReactNode;
 }
 
-export function ListLoadError({ title, error, onRetry }: Props): React.JSX.Element {
+export function ListLoadError({ title, error, onRetry, actions }: Props): React.JSX.Element {
   return (
     <List.EmptyView
       icon={Icon.Warning}
@@ -20,6 +21,7 @@ export function ListLoadError({ title, error, onRetry }: Props): React.JSX.Eleme
             shortcut={Keyboard.Shortcut.Common.Refresh}
             onAction={onRetry}
           />
+          {actions}
         </ActionPanel>
       }
     />

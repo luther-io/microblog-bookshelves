@@ -90,7 +90,12 @@ export default function Command(): React.JSX.Element {
     >
       {!isLoading &&
         (hasSearchQuery && error ? (
-          <ListLoadError title="Open Library search failed" error={error} onRetry={retrySearch} />
+          <ListLoadError
+            title="Open Library search failed"
+            error={error}
+            onRetry={retrySearch}
+            actions={manualAddAction()}
+          />
         ) : shelfLoadError ? (
           <ListLoadError title="Could not load bookshelves" error={shelfLoadError} onRetry={shelvesState.revalidate} />
         ) : (
